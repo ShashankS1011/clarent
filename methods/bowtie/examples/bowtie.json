@@ -1,0 +1,45 @@
+{
+  "top_event": "Production database deleted",
+  "threats": [
+    {
+      "id": "T1",
+      "name": "Operator error"
+    },
+    {
+      "id": "T2",
+      "name": "Compromised credentials"
+    }
+  ],
+  "consequences": [
+    {
+      "id": "C1",
+      "name": "Data loss"
+    }
+  ],
+  "barriers": [
+    {
+      "id": "B1",
+      "side": "preventive",
+      "paths": [
+        "T1"
+      ],
+      "owner": "DBA",
+      "check": "Quarterly restore drill",
+      "dependencies": [
+        "production credentials"
+      ]
+    },
+    {
+      "id": "B2",
+      "side": "mitigating",
+      "paths": [
+        "C1"
+      ],
+      "owner": "SRE",
+      "check": "Monthly restore test",
+      "dependencies": [
+        "backup bucket"
+      ]
+    }
+  ]
+}
