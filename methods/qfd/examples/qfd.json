@@ -1,0 +1,57 @@
+{
+  "needs": [
+    {
+      "id": "N1",
+      "name": "Fast search",
+      "weight": 5
+    },
+    {
+      "id": "N2",
+      "name": "Reliable results",
+      "weight": 4
+    }
+  ],
+  "technical_requirements": [
+    {
+      "id": "TR1",
+      "name": "Query latency"
+    },
+    {
+      "id": "TR2",
+      "name": "Index freshness"
+    }
+  ],
+  "relationships": [
+    {
+      "need": "N1",
+      "requirement": "TR1",
+      "value": 9,
+      "reason": "Directly determines response time."
+    },
+    {
+      "need": "N1",
+      "requirement": "TR2",
+      "value": 3,
+      "reason": "Fresh indexes reduce rework."
+    },
+    {
+      "need": "N2",
+      "requirement": "TR1",
+      "value": 1,
+      "reason": "Latency has a small effect on reliability."
+    },
+    {
+      "need": "N2",
+      "requirement": "TR2",
+      "value": 9,
+      "reason": "Fresh indexes improve correctness."
+    }
+  ],
+  "roof": [
+    {
+      "requirement_a": "TR1",
+      "requirement_b": "TR2",
+      "correlation": "negative"
+    }
+  ]
+}
