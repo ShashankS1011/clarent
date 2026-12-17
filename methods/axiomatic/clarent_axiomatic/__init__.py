@@ -60,7 +60,8 @@ def analyze(data):
         if tri:
             classification="decoupled"
             fr_order=[fids[i] for i in tri[1]]
-            order=[dids[j] for j in tri[2]]+[dids[j] for j in range(len(dids)) if j not in tri[2]]
+            ordered_cols=tri[2] if tri[0]=="lower" else tuple(reversed(tri[2]))
+            order=[dids[j] for j in ordered_cols]+[dids[j] for j in range(len(dids)) if j not in tri[2]]
         else:
             classification="coupled"; order=[]; fr_order=list(fids)
     couplings=[]
