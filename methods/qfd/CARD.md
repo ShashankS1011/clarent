@@ -28,7 +28,7 @@ The implementation uses only the relationships explicitly supplied. Missing rela
 No independent prior-art scan was run for this contribution. The issue's research catalog entry is recorded as existing, not as a source read.
 
 ## Worked example
-Run `python -m clarent_qfd check examples/qfd.json` (or the method's Clarent CLI command). The example is SYNTHETIC.
+Run `clarent qfd rank methods/qfd/examples/qfd.json` after installing the project in editable mode. The example is SYNTHETIC.
 
 ## Evaluation
 No empirical evaluation is claimed. Unit tests cover deterministic validation and example execution.
