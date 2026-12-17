@@ -1,0 +1,27 @@
+id = "qfd"
+name = "Quality Function Deployment (QFD)"
+version = "0.1.0"
+family = "decision"
+status = "experimental"
+summary = "Rank technical requirements from weighted user needs using a validated House of Quality matrix."
+
+[python]
+module = "clarent_qfd"
+
+[surfaces]
+cli = true
+skill = false
+agent = false
+hook = false
+mcp = false
+action = false
+
+[[sources]]
+title = "Repository issue specification; primary method source not opened"
+citation = "GitHub issue specification"
+verification = "exists"
+
+[novelty]
+checked_on = "2026-12-17"
+status = "exists-but-weak"
+evidence = "No independent repository search was run; novelty status is provisional."
