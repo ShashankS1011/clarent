@@ -33,31 +33,41 @@ def analyze(data):
         i,j=fids.index(f),dids.index(d)
         if matrix[i][j]: raise DesignError(f"duplicate cell {f}/{d}")
         matrix[i][j]=1; reasons[(f,d)]=reason.strip()
-    # For each row permutation and column permutation, seek upper/lower triangular nonzero pattern.
-    def triangular(mat):
-        n=len(mat)
-        for order in ("upper","lower"):
-            for perm in __import__("itertools").permutations(range(len(dids)),n):
-                ok=True
-                for i,row in enumerate(mat):
-                    for j,v in enumerate(row):
-                        pos=perm.index(j)
-                        if v and ((order=="upper" and pos<i) or (order=="lower" and pos>i)): ok=False
-                if ok: return order,perm
+    # Search row and column permutations for a triangular matrix. Extra all-zero
+    # DP columns are harmless; every active column must participate in the ordering.
+    from itertools import permutations
+    active=[j for j in range(len(dids)) if any(row[j] for row in matrix)]
+    def triangular():
+        if len(active)>len(fids): return None
+        for row_perm in permutations(range(len(fids))):
+            for col_perm in permutations(active):
+                for direction in ("upper","lower"):
+                    valid=True
+                    for i,row_index in enumerate(row_perm):
+                        for j,col_index in enumerate(col_perm):
+                            if matrix[row_index][col_index] and ((direction=="upper" and j<i) or (direction=="lower" and j>i)):
+                                valid=False
+                                break
+                        if not valid: break
+                    if valid: return direction,row_perm,col_perm
         return None
-    diagonal=all(sum(row)==1 for row in matrix) and all(sum(matrix[i][j] for i in range(len(fids)))==1 for j in range(len(dids))) and len(fids)==len(dids)
-    if diagonal: classification="uncoupled"; order=list(dids)
+    diagonal=(len(fids)==len(dids) and all(sum(row)==1 for row in matrix) and
+              all(sum(matrix[i][j] for i in range(len(fids)))==1 for j in range(len(dids))))
+    if diagonal:
+        classification="uncoupled"; order=list(dids); fr_order=list(fids)
     else:
-        tri=triangular(matrix)
+        tri=triangular()
         if tri:
-            classification="decoupled"; order=[dids[j] for j in tri[1]]
+            classification="decoupled"
+            fr_order=[fids[i] for i in tri[1]]
+            order=[dids[j] for j in tri[2]]+[dids[j] for j in range(len(dids)) if j not in tri[2]]
         else:
-            classification="coupled"; order=[]
+            classification="coupled"; order=[]; fr_order=list(fids)
     couplings=[]
     for i,f in enumerate(fids):
         linked=[dids[j] for j,v in enumerate(matrix[i]) if v]
         if len(linked)>1: couplings.append({"fr":f,"design_parameters":linked})
-    return {"classification":classification,"matrix":matrix,"fr_ids":fids,"dp_ids":dids,"dp_order":order,"couplings":couplings,"warning":warning,"reasons":[{"fr":f,"dp":d,"reason":r} for (f,d),r in reasons.items()]}
+    return {"classification":classification,"matrix":matrix,"fr_ids":fids,"dp_ids":dids,"dp_order":order,"fr_order":fr_order,"couplings":couplings,"warning":warning,"reasons":[{"fr":f,"dp":d,"reason":r} for (f,d),r in reasons.items()]}
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="clarent axiomatic"); p.add_argument("command",choices=["check"]); p.add_argument("path"); p.add_argument("--format",choices=["text","json"],default="text"); a=p.parse_args(argv)
