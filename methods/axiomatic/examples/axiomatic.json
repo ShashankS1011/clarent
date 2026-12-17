@@ -1,0 +1,34 @@
+{
+  "functional_requirements": [
+    {
+      "id": "FR1",
+      "name": "p99 under 20 ms"
+    },
+    {
+      "id": "FR2",
+      "name": "durable writes"
+    }
+  ],
+  "design_parameters": [
+    {
+      "id": "DP1",
+      "name": "cache TTL"
+    },
+    {
+      "id": "DP2",
+      "name": "write quorum"
+    }
+  ],
+  "cells": [
+    {
+      "fr": "FR1",
+      "dp": "DP1",
+      "reason": "TTL bounds cache staleness."
+    },
+    {
+      "fr": "FR2",
+      "dp": "DP2",
+      "reason": "Quorum controls write durability."
+    }
+  ]
+}
